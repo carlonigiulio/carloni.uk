@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giulio Carloni</title>
+<meta name="description" content="Giulio Carloni — Management &amp; Production Engineering student at Politecnico di Milano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Spline+Sans+Mono:wght@300..500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f4ee;
+    --ink: #1c1a17;
+    --ink-soft: #57534b;
+    --ink-faint: #8a857b;
+    --rule: rgba(28, 26, 23, 0.16);
+    --accent: #b4551e;
+    --serif: "Fraunces", Georgia, serif;
+    --mono: "Spline Sans Mono", "SF Mono", monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* faint paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 6vw, 64px);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* ---------- entrance ---------- */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .rise {
+    opacity: 0;
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.20s; }
+  .d3 { animation-delay: 0.35s; }
+  .d4 { animation-delay: 0.50s; }
+  .d5 { animation-delay: 0.65s; }
+  .d6 { animation-delay: 0.80s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; }
+  }
+
+  /* ---------- masthead ---------- */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 28px 0 16px;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(56px, 12vh, 128px) 0 clamp(40px, 8vh, 88px); }
+
+  .hero .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-size: clamp(56px, 12vw, 128px);
+    font-weight: 380;
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    font-variation-settings: "SOFT" 40, "WONK" 1;
+  }
+  h1 .surname {
+    display: block;
+    font-style: italic;
+    font-weight: 330;
+    color: var(--ink);
+  }
+
+  .hero .tagline {
+    margin-top: 36px;
+    max-width: 34ch;
+    font-size: clamp(19px, 2.6vw, 24px);
+    font-weight: 340;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .hero .tagline em {
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  /* ---------- sections ---------- */
+  section {
+    border-top: 1px solid var(--rule);
+    padding: clamp(36px, 6vh, 56px) 0;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+  }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 6px;
+  }
+  .label .num { color: var(--accent); margin-right: 10px; }
+
+  .body-text {
+    font-size: clamp(17px, 2vw, 19px);
+    font-weight: 350;
+    line-height: 1.65;
+    max-width: 52ch;
+    color: var(--ink);
+  }
+  .body-text + .body-text { margin-top: 1.2em; }
+  .body-text .quiet { color: var(--ink-soft); }
+
+  /* ---------- connect list ---------- */
+  .connect { list-style: none; max-width: 52ch; }
+  .connect li { border-bottom: 1px solid var(--rule); }
+  .connect li:first-child { border-top: 1px solid var(--rule); }
+
+  .connect a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 4px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: clamp(17px, 2vw, 19px);
+    font-weight: 350;
+    transition: padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .connect a:hover { padding-left: 14px; }
+  .connect a:hover .channel { font-style: italic; color: var(--accent); }
+  .connect a:hover .handle::after { content: "\2197"; margin-left: 8px; color: var(--accent); }
+
+  .connect .handle {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    color: var(--ink-faint);
+    text-align: right;
+    transition: color 0.25s ease;
+  }
+  .connect a:hover .handle { color: var(--ink-soft); }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: auto;
+    border-top: 1px solid var(--rule);
+    padding: 20px 0 32px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 640px) {
+    section { grid-template-columns: 1fr; gap: 14px; }
+    header, footer { letter-spacing: 0.1em; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="rise d1">
+    <span>Giulio Carloni</span>
+    <span>Milan, Italy</span>
+  </header>
+
+  <div class="hero">
+    <p class="kicker rise d2">Since 2005</p>
+    <h1 class="rise d3">Giulio<span class="surname">Carloni</span></h1>
+    <p class="tagline rise d4">Management &amp; Production Engineering student at <em>Politecnico di Milano</em> &mdash; curious about how things are made, and how to make them better.</p>
+  </div>
+
+  <section class="rise d5">
+    <div class="label"><span class="num">01</span>Connect</div>
+    <ul class="connect">
+      <li><a href="mailto:giulio@carloni.uk"><span class="channel">Email</span><span class="handle">giulio@carloni.uk</span></a></li>
+      <li><a href="https://www.linkedin.com/in/giulio-carloni-41706a261/" target="_blank" rel="noopener"><span class="channel">LinkedIn</span><span class="handle">in/giulio-carloni</span></a></li>
+      <li><a href="https://www.instagram.com/carlonigiulio/" target="_blank" rel="noopener"><span class="channel">Instagram</span><span class="handle">@carlonigiulio</span></a></li>
+    </ul>
+  </section>
+
+  <footer class="rise d6">
+    <span>carloni.uk</span>
+    <span>&copy; 2026 Giulio Carloni</span>
+  </footer>
+
+</div>
+</body>
+</html>
