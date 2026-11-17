@@ -38,6 +38,18 @@
 }
 /* the name set across the close: hand-set per breakpoint so 14 letters fit the 342px column on a phone */
 .close__word { line-height: 1.06; }
+/* the footer as tall as what it holds, not a whole screen */
+footer.closing { height: auto; min-height: 0; }
+footer.closing .closing__links { margin-top: var(--s-9); }
+/* buttons square, every call to action */
+html[data-radius] { --r-btn: 0; }
+/* the menu button: system.js swaps in the cross when the sheet opens; it settles in instead of popping */
+html:not([data-motion="off"]) .nav.is-open .nav__toggle svg { transition: opacity var(--m-panel, 200ms) var(--m-ease-enter, cubic-bezier(.22, 1, .36, 1)), transform var(--m-panel, 200ms) var(--m-ease-enter, cubic-bezier(.22, 1, .36, 1)); }
+@starting-style { html:not([data-motion="off"]) .nav.is-open .nav__toggle svg { opacity: 0; transform: rotate(-45deg) scale(.9); } }
+@media (prefers-reduced-motion: reduce) { @starting-style { html:not([data-motion="off"]) .nav.is-open .nav__toggle svg { transform: none; } } }
+/* the nav words glide to their section; reduced motion jumps */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* a phone: each project reads top to bottom (name, status, line, link) instead of squeezing the name into a third of the row */
 @media (max-width: 639px) {
   #projects .rows > li { grid-template-columns: minmax(0, 1fr); }
@@ -97,8 +109,8 @@
         </div>
       </div>
       <dl class="hero__facts">
-        <div><dt>Degree</dt><dd>BSc, 2024 to 2027</dd></div>
-        <div><dt>Exchange, 2026</dt><dd>IE Business School</dd></div>
+        <div><dt>Degree, 2024 to 2027</dt><dd>BSc Management Engineering, Politecnico di Milano</dd></div>
+        <div><dt>Exchange, 2026</dt><dd>IE Business School, Madrid</dd></div>
         <div><dt>Team</dt><dd>Tour of the Alps</dd></div>
         <div><dt>Team</dt><dd>Skyward Rocketry</dd></div>
       </dl>
@@ -173,15 +185,13 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Write to Giulio</h2><p class="t-lead">giulio@carloni.uk</p></div>
-        <a class="btn btn--primary" href="mailto:giulio@carloni.uk">Email Giulio<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Write me</h2><p class="t-lead"><a href="mailto:giulio@carloni.uk">giulio@carloni.uk</a></p></div>
       </div>
       <p class="close__word" aria-hidden="true">Giulio Carloni</p>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Giulio Carloni</a>
           <p class="footer__lede">Engineering student in Milan.</p>
         </div>
         <div class="span-3 start-7 footer__col"><h3>Sections</h3><ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li></ul></div>
